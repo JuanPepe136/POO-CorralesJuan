@@ -22,12 +22,19 @@ public class ProductoFisico extends Producto {
         return stock;
     }
 
-    public boolean reponer(int cantidad) {
+   /* public boolean reponer(int cantidad) {
         if (cantidad <= 0) {
             return false;
         }
         stock += cantidad;
         return true;
+    }*/
+    
+    public void reponer(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("Cantidad inválida para reponer: " + cantidad);
+        }
+        stock += cantidad;
     }
 
     @Override
@@ -59,3 +66,4 @@ public class ProductoFisico extends Producto {
                 getNombre(), getPrecio(), stock);
     }
 }
+
