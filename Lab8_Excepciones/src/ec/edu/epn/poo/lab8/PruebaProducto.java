@@ -1,6 +1,5 @@
 package ec.edu.epn.poo.lab8;
  
-// Lab S8 · Parte V: las pruebas ahora esperan excepciones
 public class PruebaProducto {
     static int ok = 0;
     static int fallas = 0;
@@ -81,6 +80,18 @@ public class PruebaProducto {
         }
         verificar("12. vender(1) de la regla lanza (disponible 0)", lanzoRegla);
  
+     // Casos 13 y 14
+        boolean lanzoReponer = false;
+        try {
+            c.reponer(0);
+        } catch (IllegalArgumentException e) {
+            lanzoReponer = true;
+        }
+        verificar("13. reponer(0) lanza IllegalArgumentException", lanzoReponer);
+
+        c.reponer(5);
+        verificar("14. reponer(5) sube el stock de 7 a 12", c.getStock() == 12);
         System.out.printf("%n%d OK · %d FALLA%n", ok, fallas);
     }
 }
+
