@@ -51,30 +51,23 @@ public class CajaRegistradora {
                 switch (opcion) {
                     case 1 -> mostrarCatalogo(catalogo);
                     case 2 -> {
-                        int codigo;
-                        do {
-                            codigo = leerEntero(sc, "Código (1 a " + catalogo.length + "): ");
-                        } while (codigo < 1 || codigo > catalogo.length);
+                        int codigo = leerEntero(sc, "Código (1 a " + catalogo.length + "): ");
+                        int cantidad = leerEntero(sc, "Cantidad: ");
                         int k = codigo - 1;
-                        int cantidad;
-                        do {
-                            cantidad = leerEntero(sc, "Cantidad: ");
-                        } while (cantidad <= 0);
-                        Producto p = catalogo[k];
-
                         try {
+                            Producto p = catalogo[k];
                             p.vender(cantidad);
                             carrito[k] += cantidad;
-
                             System.out.println("Agregado: " + cantidad
                                     + " x " + p.getNombre());
-
                         } catch (StockInsuficienteException e) {
                             System.out.println(e.getMessage()
                                     + " → puede llevar " + e.getDisponible());
                             rechazados++;
+                        } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
+                            System.out.println("Código o cantidad inválidos: " + e.getMessage());
+                            rechazados++;
                         }
-                        // TODO 4: en el catch, sume 1 a rechazados
                     }
                     case 3 -> mostrarRecibo(catalogo, carrito, rechazados);
                     case 0 -> System.out.println("Gracias por su compra.");
